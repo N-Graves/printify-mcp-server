@@ -1,5 +1,7 @@
 # printify-mcp-server
 
+[![CI](https://github.com/N-Graves/printify-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/printify-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Printify API**.
 
 All **49** of Printify's published operations are reachable. Printify's API is entirely merchant-facing, so unlike most providers in this family there is nothing here an ordinary token cannot call — and the catalogue says so rather than quietly claiming a smaller surface.
