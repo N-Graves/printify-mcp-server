@@ -28,6 +28,34 @@ Get a token from **Printify → My Profile → Connections → Personal Access T
 }
 ```
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add printify-mcp -e PRINTIFY_API_KEY=your-printify-key -- npx -y @nasdigitaluk/printify-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "printify-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/printify-mcp"],
+      "env": {
+        "PRINTIFY_API_KEY": "your-printify-key"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `printify-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 | Variable | |
@@ -92,6 +120,26 @@ Printify declares every parameter by `$ref` into `components.parameters`. That b
 
 It surfaced because the dispatcher refuses a path it cannot fully resolve and **blames the catalogue rather than the caller**. Without that guard, the first call would have gone out with a literal `{shop_id}` in the URL and come back as an opaque 404. The generator now resolves refs, and also takes path parameters from the route template as the authority, so an undeclared one cannot go missing.
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/printify-mcp-server.git
+cd printify-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -102,6 +150,10 @@ PRINTIFY_API_KEY=x npm run smoke           # real MCP over stdio
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
